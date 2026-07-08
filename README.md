@@ -8,13 +8,13 @@ lookahead bias — the silent bug that inflates almost every fundamental backtes
 ## Install
 
 ```bash
-pip install tradevodata
+pip install git+https://github.com/christianpichichero-max/tradevodata-python
 ```
 
 Until the PyPI release lands:
 
 ```bash
-pip install git+https://github.com/christianpichichero-max/tradevodata-python
+pip install tradevodata  # (PyPI release pending — use the git install below today)
 ```
 
 ## 30 seconds, no API key
@@ -59,8 +59,16 @@ Several tickers at once (one request each, polite 50 ms spacing):
 df = client.as_of_frame(["AAPL", "MSFT", "NVDA"], as_of="2024-06-30")
 ```
 
-Big universes don't belong in a request loop — that's what the bulk download is for
-(email support via [tradevodata.com/docs](https://tradevodata.com/docs)).
+Big universes don't belong in a request loop — bulk is included in the plan:
+
+```bash
+# entire dataset, one call (gzipped CSV; verify the x-dataset-sha256 header)
+curl -H "x-api-key: $TRADEVODATA_API_KEY" https://tradevodata.com/v1/download -o tradevodata.csv.gz
+# whole-universe point-in-time cross-section for one date
+curl -H "x-api-key: $TRADEVODATA_API_KEY" "https://tradevodata.com/v1/snapshot?as_of=2024-06-30&concept=Revenue"
+```
+
+Docs: [tradevodata.com/docs#bulk](https://tradevodata.com/docs#bulk).
 
 ## Errors are typed
 

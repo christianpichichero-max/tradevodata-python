@@ -238,8 +238,10 @@ class Client:
         Honest sizing note: each ticker costs one request and one slot of the
         2,500 distinct-tickers/day limit. A watchlist or a few-hundred-name
         backtest is exactly what this is for; a full-universe pull is not —
-        that's what the bulk download is for (email support, or watch
-        https://tradevodata.com for the bulk Parquet tier).
+        that's what the bulk endpoints are for (included in your plan):
+        ``GET /v1/download`` returns the entire dataset as one gzipped CSV and
+        ``GET /v1/snapshot?as_of=...`` returns a whole-universe cross-section.
+        See https://tradevodata.com/docs#bulk.
 
         Args:
             tickers: Ticker symbols to fetch.
