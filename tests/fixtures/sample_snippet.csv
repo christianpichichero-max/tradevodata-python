@@ -1,0 +1,5 @@
+ticker,cik,concept,xbrl_tag,fiscal_year,period_end,first_filed,lag_days,filed_reliable,original_value,latest_value,restated,qa_status
+AAPL,320193,Revenue,RevenueFromContractWithCustomerExcludingAssessedTax,2023,2023-09-30,2023-11-03,34,True,383285000000,383285000000,False,clean
+AAPL,320193,Revenue,RevenueFromContractWithCustomerExcludingAssessedTax,2024,2024-09-28,2024-11-01,34,True,391035000000,391035000000,False,clean
+AAPL,320193,EPSDiluted,EarningsPerShareDiluted,2019,2019-09-28,2019-10-31,33,True,11.89,2.97,True,clean
+GOOGL,1652044,Revenue,Revenues,2014,2014-12-31,2016-02-11,407,False,66001000000,66001000000,False,FLAG:lag_out_of_range(407d)
