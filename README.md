@@ -1,3 +1,16 @@
+> [!IMPORTANT]
+> **This repo is superseded and unmaintained.** The published client lives at
+> **[tradevodata-py](https://github.com/christianpichichero-max/tradevodata-py)** and is on
+> PyPI as [`tradevodata`](https://pypi.org/project/tradevodata/):
+>
+> ```bash
+> pip install tradevodata
+> ```
+>
+> Note the API differs: use `tv.sample()`, not `load_sample()`. This repo was never
+> published to PyPI; keeping two clients under one package name only creates the kind of
+> mismatch that wastes a user's afternoon.
+
 # tradevodata
 
 Official Python client for [Tradevo Data](https://tradevodata.com) — point-in-time US equity
